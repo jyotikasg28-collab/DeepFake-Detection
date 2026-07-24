@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Detection Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin: auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+        .fake {
+            color: red;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        .real {
+            color: green;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Text Fake / Real Detection</h1>
+
+    <p><strong>Entered Text:</strong></p>
+    <textarea readonly>{{ text }}</textarea>
+
+    <p><strong>Fake Probability:</strong> {{ score }}</p>
+
+    {% if "Fake" in label %}
+        <p class="fake">{{ label }}</p>
+    {% else %}
+        <p class="real">{{ label }}</p>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}">Go Back</a>
+</div>
+
+</body>
+</html>

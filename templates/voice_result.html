@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Deepfake Detection Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #000428, #004e92);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(0, 191, 255, 0.5);
+      border-radius: 15px;
+      padding: 40px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+    }
+
+    .result-title {
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .result-label {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .result-label.real {
+      color: #00FFAA;
+    }
+
+    .result-label.fake {
+      color: #FF5555;
+    }
+
+    .info-text {
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    audio {
+      margin-top: 25px;
+      width: 80%;
+      border-radius: 10px;
+    }
+
+    .btn-back {
+      margin-top: 30px;
+      background-color: #00BFFF;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      background-color: #008CBA;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="result-box">
+    <h1 class="result-title">🎤 Voice Deepfake Detection</h1>
+
+    <h2 class="result-label {{ 'fake' if label == 'Fake' else 'real' }}">
+      {{ label }}
+    </h2>
+
+    <p class="info-text"><strong>Fake Probability:</strong> {{ fake_prob }}</p>
+    <p class="info-text"><strong>Detection Method:</strong> {{ method }}</p>
+
+    <audio controls>
+      <source src="{{ url_for('static', filename='../uploads/' + filename) }}" type="audio/mpeg">
+      Your browser does not support the audio tag.
+    </audio>
+
+    <br>
+    <a href="{{ url_for('index') }}" class="btn btn-back">⬅ Back to Home</a>
+  </div>
+
+  <footer>© 2025 Deepfake Detection | Flask + PyTorch</footer>
+</body>
+</html>

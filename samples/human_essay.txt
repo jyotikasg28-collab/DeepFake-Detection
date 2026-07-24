@@ -1,0 +1,2 @@
+This is a human written text. This is a sample text.
+This article is based on computer. A computer is an electronics calculating machine, which accepts data and instruction as an input , stores it, processes it, and gives an output.

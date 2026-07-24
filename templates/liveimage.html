@@ -1,0 +1,45 @@
+<h2 class="text-center text-light">Live Deepfake Detection</h2>
+
+<div style="text-align:center;">
+    <img id="videoStream" src="{{ url_for('video_feed') }}" width="600" />
+    <br><br>
+
+    <button onclick="captureImage()" class="btn btn-warning btn-lg">
+        📸 Capture Image
+    </button>
+</div>
+
+<script>
+function captureImage() {
+    let videoImg = document.getElementById("videoStream");
+
+    // Create canvas
+    let canvas = document.createElement("canvas");
+    canvas.width = videoImg.width;
+    canvas.height = videoImg.height;
+
+    let ctx = canvas.getContext("2d");
+    let img = new Image();
+
+    img.crossOrigin = "anonymous";
+    img.src = videoImg.src;
+
+    img.onload = function () {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        let base64data = canvas.toDataURL("image/png");
+
+        fetch("/capture", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: base64data })
+        })
+        .then(res => res.text())
+        .then(html => {
+            document.open();
+            document.write(html);
+            document.close();
+        });
+    };
+}
+</script>

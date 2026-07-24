@@ -1,0 +1,8 @@
+flask
+torch
+torchvision
+opencv-python
+numpy
+Pillow
+tqdm
+face_recognition    # optional but excellent for face detection; if trouble, fallback to OpenCV Haar cascade

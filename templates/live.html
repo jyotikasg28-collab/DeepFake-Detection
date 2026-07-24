@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Deepfake Detection</title>
+    <style>
+        body {
+            background: #1b2735;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        h1 { margin-top: 30px; }
+        .video-box {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        video, img {
+            border: 3px solid #00BFFF;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 700px;
+            box-shadow: 0 0 15px #00BFFF;
+        }
+        a {
+            margin-top: 25px;
+            display: inline-block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            background: #00BFFF;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📡 Live Deepfake Detection</h1>
+    <p>Webcam feed is being analyzed in real time for fake/real faces.</p>
+
+    <div class="video-box">
+        <img src="{{ url_for('video_feed') }}" />
+    </div>
+
+    <a href="/">⬅ Back to Home</a>
+
+</body>
+</html>
